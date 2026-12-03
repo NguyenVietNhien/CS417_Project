@@ -10,7 +10,7 @@ from sklearn.model_selection import KFold, cross_validate, train_test_split
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
 
-# 1. Xác định đường dẫn tuyệt đối từ thư mục gốc dự án
+
 ROOT_DIR = Path(__file__).resolve().parent.parent
 DATA_PATH = ROOT_DIR / "data" / "processed" / "rent_clean.csv"
 MODEL_PATH = ROOT_DIR / "models" / "best_rent_model.joblib"
@@ -23,7 +23,7 @@ SEED = 42
 
 
 def build_pipeline() -> Pipeline:
-    """Tạo Pipeline tiền xử lý + Gradient Boosting đã tinh chỉnh."""
+    
     preprocessor = ColumnTransformer(
         transformers=[
             ("num", Pipeline([
@@ -50,7 +50,7 @@ def build_pipeline() -> Pipeline:
 
 
 def main():
-    # 2. Đọc dữ liệu sạch và chia Train/Test (80/20, cố định seed = 42)
+    
     df = pd.read_csv(DATA_PATH)
     X = df[NUM_COLS + BIN_COLS + CAT_COLS]
     y = df[TARGET_COL]
@@ -61,7 +61,7 @@ def main():
 
     pipe = build_pipeline()
 
-    # 3. Đánh giá 5-Fold Cross-Validation trên tập Train (tránh data leakage)
+    
     cv = KFold(n_splits=5, shuffle=True, random_state=SEED)
     cv_scores = cross_validate(
         pipe, X_train, y_train, cv=cv,
@@ -70,7 +70,7 @@ def main():
     cv_rmse = -cv_scores["test_rmse"].mean()
     cv_r2 = cv_scores["test_r2"].mean()
 
-    # 4. Huấn luyện trên toàn bộ Train và chấm điểm trên tập Test
+    
     pipe.fit(X_train, y_train)
     y_pred = pipe.predict(X_test)
 
@@ -78,7 +78,7 @@ def main():
     test_rmse = np.sqrt(mean_squared_error(y_test, y_pred))
     test_r2 = r2_score(y_test, y_pred)
 
-    # 5. Lưu mô hình
+    
     MODEL_PATH.parent.mkdir(parents=True, exist_ok=True)
     joblib.dump(pipe, MODEL_PATH)
 

@@ -20,7 +20,7 @@ def predict_rooms(rooms: list[dict]) -> pd.DataFrame:
 
 
 if __name__ == "__main__":
-    # Ví dụ 2 phòng mẫu quanh ĐH Duy Tân (có thể sửa thông số trực tiếp khi demo bảo vệ)
+    
     sample_rooms = [
         {
             "distance_km": 1.5,
