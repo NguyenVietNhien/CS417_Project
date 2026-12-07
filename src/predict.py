@@ -7,7 +7,6 @@ MODEL_PATH = ROOT_DIR / "models" / "best_rent_model.joblib"
 
 
 def predict_rooms(rooms: list[dict]) -> pd.DataFrame:
-    """Nạp mô hình đã lưu và dự đoán giá cho danh sách phòng mới."""
     if not MODEL_PATH.exists():
         raise FileNotFoundError(
             f"Chưa thấy file mô hình tại {MODEL_PATH}. Hãy chạy 'python src/train.py' trước."
@@ -20,7 +19,7 @@ def predict_rooms(rooms: list[dict]) -> pd.DataFrame:
 
 
 if __name__ == "__main__":
-    # Ví dụ 2 phòng mẫu quanh ĐH Duy Tân (có thể sửa thông số trực tiếp khi demo bảo vệ)
+    
     sample_rooms = [
         {
             "distance_km": .5,

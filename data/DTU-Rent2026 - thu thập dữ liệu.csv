@@ -22,7 +22,7 @@ id,campus,district,distance_km,area_m2,room_type,has_mezzanine,has_ac,free_hours
 21,PhanVanTri,HaiChau,2.3,0,PhongTro,1,0,0,0,4,4.8
 22,HoaKhanh,CamLe,3.2,30,PhongTro,1,1,0,0,4,3.5
 23,HoaKhanh,LienChieu,2.8,0,CCMN,0,0,0,0,0,3.5
-24,HoaKhanh,0,3.5,0,CCMN,1,0,0,0,4,0
+24,HoaKhanh,,3.5,0,CCMN,1,0,0,0,4,0
 25,QuangTrung,HaiChau,1.5,0,PhongTro,1,1,0,0,3.8,3
 26,HoaKhanh,LienChieu,"2,2",,PhongTro,1,0,1,0,,6
 27,HoaKhanh,LienChieu,"2,2",,PhongTro,1,0,1,0,,4.5
