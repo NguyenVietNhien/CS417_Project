@@ -23,7 +23,7 @@ if __name__ == "__main__":
     # Ví dụ 2 phòng mẫu quanh ĐH Duy Tân (có thể sửa thông số trực tiếp khi demo bảo vệ)
     sample_rooms = [
         {
-            "distance_km": 1.5,
+            "distance_km": .5,
             "electricity_price": 3500,
             "has_mezzanine": 1,
             "has_ac": 1,

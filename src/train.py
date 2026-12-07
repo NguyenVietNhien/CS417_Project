@@ -23,7 +23,7 @@ SEED = 42
 
 
 def build_pipeline() -> Pipeline:
-    """Tạo Pipeline tiền xử lý + Gradient Boosting đã tinh chỉnh."""
+    "Tạo Pipeline tiền xử lý + Gradient Boosting đã tinh chỉnh."
     preprocessor = ColumnTransformer(
         transformers=[
             ("num", Pipeline([
